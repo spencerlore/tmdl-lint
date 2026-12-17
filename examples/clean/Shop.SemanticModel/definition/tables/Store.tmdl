@@ -1,0 +1,33 @@
+/// Where it was bought.
+table Store
+
+	column 'Store Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+	column Store
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StoreName
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	column 'Store Number'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: StoreNumber
+
+	partition Store = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					Store = Source{[Schema = "dbo", Item = "DimStore"]}[Data]
+				in
+					Store

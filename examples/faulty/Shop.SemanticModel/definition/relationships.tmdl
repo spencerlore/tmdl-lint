@@ -1,0 +1,26 @@
+relationship sales-product
+	fromColumn: Sales.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship sales-customer
+	fromColumn: Sales.'Customer Key'
+	toColumn: Customer.'Customer Key'
+	toCardinality: many
+
+relationship sales-store
+	fromColumn: Sales.'Store Key'
+	toColumn: Store.'Store Key'
+	crossFilteringBehavior: bothDirections
+
+relationship sales-date
+	fromColumn: Sales.'Order Date'
+	toColumn: Date.Date
+
+relationship sales-ship-date
+	fromColumn: Sales.'Ship Date'
+	toColumn: Date.Date
+	isActive: false
+
+relationship sales-promotion
+	fromColumn: Sales.'Promotion Key'
+	toColumn: Promotion.'Promotion Key'

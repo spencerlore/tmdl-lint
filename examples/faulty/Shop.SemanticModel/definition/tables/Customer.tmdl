@@ -1,0 +1,33 @@
+/// Who buys from it.
+table Customer
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column Customer
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+	column City
+		dataType: string
+		summarizeBy: none
+		sourceColumn: City
+
+	column cust_segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cust_segment
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					Customer = Source{[Schema = "dbo", Item = "DimCustomer"]}[Data]
+				in
+					Customer

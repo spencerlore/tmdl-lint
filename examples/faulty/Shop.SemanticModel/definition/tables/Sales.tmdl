@@ -1,0 +1,84 @@
+/// One row for each line of an order.
+table Sales
+
+	/// Money taken, after discounts.
+	measure 'Sales Amount' = SUMX(Sales, Sales[Quantity] * Sales[Net Price])
+		formatString: #,0.00
+
+	measure 'Total Quantity' = SUM(Sales[Quantity])
+
+	/// Money taken.
+	measure Revenue = SUMX( Sales, Sales[Quantity] * Sales[Net Price] )
+		formatString: #,0.00
+
+	/// Sales Amount for the same days a year earlier.
+	measure 'Sales Amount LY' =
+			CALCULATE(
+				[Sales Amount],
+				SAMEPERIODLASTYEAR('Date'[Date])
+			)
+		formatString: #,0.00
+
+	column 'Order Date'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+	column 'Product Key'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column 'Store Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+	column Quantity
+		dataType: int64
+		isHidden
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column 'Net Price'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: NetPrice
+
+	column 'Ship Date'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+	column 'Load Batch'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LoadBatch
+
+	column 'Line Total' = Sales[Quantity] * Sales[Net Price]
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					Sales = Source{[Schema = "dbo", Item = "FactSales"]}[Data]
+				in
+					Sales

@@ -1,0 +1,20 @@
+table 'Old Targets'
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Target
+		dataType: decimal
+		summarizeBy: sum
+		sourceColumn: Target
+
+	partition 'Old Targets' = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					'Old Targets' = Source{[Schema = "dbo", Item = "OldTargets"]}[Data]
+				in
+					'Old Targets'

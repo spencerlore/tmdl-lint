@@ -1,0 +1,15 @@
+relationship sales-product
+	fromColumn: Sales.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship sales-customer
+	fromColumn: Sales.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship sales-store
+	fromColumn: Sales.'Store Key'
+	toColumn: Store.'Store Key'
+
+relationship sales-date
+	fromColumn: Sales.'Order Date'
+	toColumn: Date.Date
